@@ -3,6 +3,7 @@
 // Conseil : faites un « git pull » avant de modifier ce fichier, pour limiter les conflits.
 
 import "./style.css";
+import { afficherPlats } from "./ui/carte.js";
 import { obtenirJSON } from "./api/client.js";
 
 // Décommentez les imports au fur et à mesure des user stories :
@@ -21,7 +22,12 @@ import { obtenirJSON } from "./api/client.js";
 // const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
 
 // ---------------------------------------------------------------------------
-// US-04 et US-05 : charger la carte
+// US-04 et US-05 : 
+async function chargerCarte() {
+  const plats = await obtenirJSON("/api/plats");
+  afficherPlats(plats);
+}
+
 // ---------------------------------------------------------------------------
 // async function chargerCarte() {
 //   afficher « Chargement… »
@@ -88,6 +94,4 @@ import { obtenirJSON } from "./api/client.js";
 // ---------------------------------------------------------------------------
 // chargerCarte();
 // rafraichirPanier();
-obtenirJSON("/api/plats")
-  .then((plats) => console.log("Carte des plats :", plats))
-  .catch((erreur) => console.error(erreur));
+chargerCarte();

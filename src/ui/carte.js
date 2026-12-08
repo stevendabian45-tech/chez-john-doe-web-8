@@ -1,5 +1,5 @@
 // L'affichage de la carte : ce fichier construit le HTML des plats.
-
+import { formaterPrix } from "../metier/carte.js";
 // Les éléments de la page (voir index.html). (Fournis.)
 export const liste = document.querySelector("#liste-plats");
 export const zoneEtat = document.querySelector("#etat-carte");
@@ -8,16 +8,50 @@ export const selectCategorie = document.querySelector("#filtre-categorie");
 export const selectTri = document.querySelector("#tri");
 
 // ---------------------------------------------------------------------------
-// US-04 : afficherPlats(plats, stocks = new Map())
-//   Vide la liste, puis ajoute un <li> par plat, sur ce modèle :
-//
-//     <li class="plat">
-//       <h3 class="plat__nom">Garba</h3>
-//       <span class="plat__categorie">plat</span>
-//       <span class="plat__prix">1 000 FCFA</span>
-//       <span class="plat__stock">…</span>                          (US-08)
-//       <button data-id="P01">Ajouter</button>                     (US-11)
-//     </li>
+// US-04 : 
+export function afficherPlats(plats) {
+  liste.replaceChildren();
+
+  if (plats.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "Aucun plat trouvé";
+    liste.append(message);
+    return;
+  }
+
+  plats.forEach((plat) => {
+    const { id, nom, categorie, prix } = plat;
+
+    const element = document.createElement("li");
+    element.classList.add("plat");
+
+    const titre = document.createElement("h3");
+    titre.classList.add("plat__nom");
+    titre.textContent = nom;
+
+    const categorieElement = document.createElement("span");
+    categorieElement.classList.add("plat__categorie");
+    categorieElement.textContent = categorie;
+
+    const prixElement = document.createElement("span");
+    prixElement.classList.add("plat__prix");
+    prixElement.textContent = formaterPrix(prix);
+
+    const bouton = document.createElement("button");
+    bouton.textContent = "Ajouter";
+    bouton.dataset.id = id;
+
+    element.append(
+      titre,
+      categorieElement,
+      prixElement,
+      bouton,
+    );
+
+    liste.append(element);
+  });
+}
+
 //
 //   - Lisez chaque plat par destructuration : const { id, nom, categorie, prix } = plat;
 //   - Utilisez formaterPrix (metier/carte.js).
