@@ -3,6 +3,7 @@
 // Conseil : faites un « git pull » avant de modifier ce fichier, pour limiter les conflits.
 
 import "./style.css";
+import { obtenirJSON } from "./api/client.js";
 
 // Décommentez les imports au fur et à mesure des user stories :
 // import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
@@ -87,3 +88,6 @@ import "./style.css";
 // ---------------------------------------------------------------------------
 // chargerCarte();
 // rafraichirPanier();
+obtenirJSON("/api/plats")
+  .then((plats) => console.log("Carte des plats :", plats))
+  .catch((erreur) => console.error(erreur));

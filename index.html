@@ -1,15 +1,17 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chez John Doe — commande en ligne</title>
+    <title>Chez John Doe â€” commande en ligne</title>
     <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
     <header class="entete">
-      <h1>🍲 Chez John Doe</h1>
-      <p class="entete__panier">Panier : <strong id="compteur-panier">0</strong> article(s)</p>
+      <h1>ðŸ² Chez John Doe</h1>
+      <p class="entete__panier">
+        Panier : <strong id="compteur-panier">0</strong> article(s)
+      </p>
     </header>
 
     <main class="page">
@@ -19,23 +21,28 @@
 
         <div class="outils">
           <!-- US-09 et US-10 -->
-          <input id="recherche" type="search" placeholder="Rechercher un plat…" autocomplete="off" />
+          <input
+            id="recherche"
+            type="search"
+            placeholder="Rechercher un platâ€¦"
+            autocomplete="off"
+          />
 
-          <!-- US-06 : les options sont ajoutées par JavaScript -->
-          <select id="filtre-categorie" aria-label="Catégorie">
-            <option value="toutes">Toutes les catégories</option>
+          <!-- US-06 : les options sont ajoutÃ©es par JavaScript -->
+          <select id="filtre-categorie" aria-label="CatÃ©gorie">
+            <option value="toutes">Toutes les catÃ©gories</option>
           </select>
 
           <!-- US-07 -->
           <select id="tri" aria-label="Trier">
             <option value="">Ordre de la carte</option>
             <option value="prix-croissant">Prix croissant</option>
-            <option value="prix-decroissant">Prix décroissant</option>
-            <option value="nom">Nom (A → Z)</option>
+            <option value="prix-decroissant">Prix dÃ©croissant</option>
+            <option value="nom">Nom (A â†’ Z)</option>
           </select>
         </div>
 
-        <!-- US-05 : « Chargement… », messages d'erreur, bouton Réessayer -->
+        <!-- US-05 : Â« Chargementâ€¦ Â», messages d'erreur, bouton RÃ©essayer -->
         <div id="etat-carte" class="etat"></div>
 
         <!-- US-04 : un <li class="plat"> par plat -->
@@ -48,7 +55,9 @@
 
         <!-- US-12 : une <li class="ligne"> par plat du panier -->
         <ul id="lignes-panier" class="lignes-panier"></ul>
-        <p class="panier__total">Total : <strong id="total-panier">0 FCFA</strong></p>
+        <p class="panier__total">
+          Total : <strong id="total-panier">0 FCFA</strong>
+        </p>
 
         <!-- US-14 et US-15 -->
         <form id="form-commande" class="form-commande">
@@ -60,6 +69,6 @@
       </aside>
     </main>
 
-    <script type="module" src="/chez-john-doe-web/src/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
