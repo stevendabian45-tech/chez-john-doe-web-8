@@ -4,6 +4,11 @@
 
 import "./style.css";
 import { afficherPlats } from "./ui/carte.js";
+import {
+  afficherChargement,
+  afficherErreur,
+  effacerEtat,
+} from "./ui/carte.js";
 import { obtenirJSON } from "./api/client.js";
 
 // Décommentez les imports au fur et à mesure des user stories :
@@ -24,8 +29,25 @@ import { obtenirJSON } from "./api/client.js";
 // ---------------------------------------------------------------------------
 // US-04 et US-05 : 
 async function chargerCarte() {
-  const plats = await obtenirJSON("/api/plats");
-  afficherPlats(plats);
+  afficherChargement();
+
+  let erreurSurvenue = false;
+
+  try {
+    const plats = await obtenirJSON("/api/plats");
+    afficherPlats(plats);
+  } catch {
+    erreurSurvenue = true;
+
+    afficherErreur(
+      "Impossible de charger la carte. Vérifiez votre connexion.",
+      chargerCarte,
+    );
+  } finally {
+    if (!erreurSurvenue) {
+      effacerEtat();
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------

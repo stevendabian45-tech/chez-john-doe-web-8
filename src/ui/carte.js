@@ -71,10 +71,28 @@ export function afficherPlats(plats) {
 //     et un bouton « Réessayer » qui appelle la fonction reessayer au clic.
 //   - effacerEtat : vide zoneEtat et retire la classe "etat--erreur".
 //
-// export function afficherChargement() { … }
-// export function afficherErreur(message, reessayer) { … }
-// export function effacerEtat() { … }
+export function afficherChargement() {
+  zoneEtat.textContent = "Chargement…";
+}
 
+export function afficherErreur(message, reessayer) {
+  zoneEtat.replaceChildren();
+  zoneEtat.classList.add("etat--erreur");
+
+  const texte = document.createElement("p");
+  texte.textContent = message;
+
+  const bouton = document.createElement("button");
+  bouton.textContent = "Réessayer";
+  bouton.addEventListener("click", reessayer);
+
+  zoneEtat.append(texte, bouton);
+}
+
+export function effacerEtat() {
+  zoneEtat.replaceChildren();
+  zoneEtat.classList.remove("etat--erreur");
+}
 // ---------------------------------------------------------------------------
 // US-06 : remplirCategories(categories)
 //   Ajoute une <option value="…"> par catégorie dans selectCategorie
