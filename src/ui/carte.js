@@ -98,4 +98,11 @@ export function effacerEtat() {
 //   Ajoute une <option value="…"> par catégorie dans selectCategorie
 //   (l'option « Toutes les catégories » est déjà dans le HTML).
 //
-// export function remplirCategories(categories) { … }
+export function remplirCategories(categories) {
+  categories.forEach((categorie) => {
+    const option = document.createElement("option");
+    option.value = categorie;
+    option.textContent = categorie;
+    selectCategorie.append(option);
+  });
+}

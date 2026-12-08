@@ -18,7 +18,17 @@ export function formaterPrix(prix) {
 //   Renvoie tous les plats si categorie vaut "toutes", sinon seulement ceux de cette catégorie.
 //   Utilisez filter.
 //
-// export function filtrerParCategorie(plats, categorie) { … }
+export function listerCategories(plats) {
+  return [...new Set(plats.map((plat) => plat.categorie))];
+}
+
+export function filtrerParCategorie(plats, categorie) {
+  if (categorie === "toutes") {
+    return plats;
+  }
+
+  return plats.filter((plat) => plat.categorie === categorie);
+}
 
 // ---------------------------------------------------------------------------
 // US-07 : trierPlats(plats, critere)

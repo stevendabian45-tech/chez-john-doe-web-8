@@ -3,13 +3,20 @@
 // Conseil : faites un « git pull » avant de modifier ce fichier, pour limiter les conflits.
 
 import "./style.css";
-import { afficherPlats } from "./ui/carte.js";
+import { obtenirJSON } from "./api/client.js";
 import {
+  afficherPlats,
   afficherChargement,
   afficherErreur,
   effacerEtat,
+  remplirCategories,
+  selectCategorie,
 } from "./ui/carte.js";
-import { obtenirJSON } from "./api/client.js";
+
+import {
+  listerCategories,
+  filtrerParCategorie,
+} from "./metier/carte.js";
 
 // Décommentez les imports au fur et à mesure des user stories :
 // import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
@@ -28,13 +35,15 @@ import { obtenirJSON } from "./api/client.js";
 
 // ---------------------------------------------------------------------------
 // US-04 et US-05 : 
+let plats = [];
 async function chargerCarte() {
   afficherChargement();
 
   let erreurSurvenue = false;
 
   try {
-    const plats = await obtenirJSON("/api/plats");
+    plats = await obtenirJSON("/api/plats");
+    remplirCategories(listerCategories(plats));
     afficherPlats(plats);
   } catch {
     erreurSurvenue = true;
@@ -43,7 +52,12 @@ async function chargerCarte() {
       "Impossible de charger la carte. Vérifiez votre connexion.",
       chargerCarte,
     );
-  } finally {
+  } finally {selectCategorie.addEventListener("change", () => {
+  const categorie = selectCategorie.value;
+  const platsFiltres = filtrerParCategorie(plats, categorie);
+
+  afficherPlats(platsFiltres);
+});
     if (!erreurSurvenue) {
       effacerEtat();
     }
