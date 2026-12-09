@@ -17,6 +17,7 @@ import {
   trierPlats,
 } from "./metier/carte.js";
 import { creerPanier } from "./metier/panier.js";
+import * as uiPanier from "./ui/panier.js";
 
 let plats = [];
 let idsRecherche = null;
@@ -34,6 +35,14 @@ function rafraichirCarte() {
   );
 
   afficherPlats(trierPlats(platsFiltres, selectTri.value));
+}
+
+function rafraichirPanier() {
+  uiPanier.afficherPanier(
+    panier.lignes(),
+    panier.total(),
+    panier.nombreArticles(),
+  );
 }
 
 async function chargerCarte() {
@@ -106,7 +115,33 @@ function ajouterPlat(evenement) {
   }
 
   panier.ajouter(plat);
-  console.log(panier.lignes());
+  rafraichirPanier();
+}
+
+function modifierPanier(evenement) {
+  const bouton = evenement.target.closest("button[data-action][data-id]");
+  if (!bouton) {
+    return;
+  }
+
+  const ligne = panier
+    .lignes()
+    .find((element) => String(element.id) === bouton.dataset.id);
+  if (!ligne) {
+    return;
+  }
+
+  if (bouton.dataset.action === "plus") {
+    panier.changerQuantite(ligne.id, 1);
+  } else if (bouton.dataset.action === "moins") {
+    panier.changerQuantite(ligne.id, -1);
+  } else if (bouton.dataset.action === "supprimer") {
+    panier.retirer(ligne.id);
+  } else {
+    return;
+  }
+
+  rafraichirPanier();
 }
 
 selectCategorie.addEventListener("change", rafraichirCarte);
@@ -115,5 +150,7 @@ champRecherche.addEventListener("input", (evenement) => {
   rechercherPlats(evenement.currentTarget.value.trim());
 });
 liste.addEventListener("click", ajouterPlat);
+uiPanier.listeLignes.addEventListener("click", modifierPanier);
 
 chargerCarte();
+rafraichirPanier();
