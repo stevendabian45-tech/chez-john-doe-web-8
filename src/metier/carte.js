@@ -30,6 +30,21 @@ export function filtrerParCategorie(plats, categorie) {
   return plats.filter((plat) => plat.categorie === categorie);
 }
 
+export function trierPlats(plats, critere) {
+  const platsTries = [...plats];
+
+  switch (critere) {
+    case "prix-croissant":
+      return platsTries.sort((a, b) => a.prix - b.prix);
+    case "prix-decroissant":
+      return platsTries.sort((a, b) => b.prix - a.prix);
+    case "nom":
+      return platsTries.sort((a, b) => a.nom.localeCompare(b.nom));
+    default:
+      return platsTries;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // US-07 : trierPlats(plats, critere)
 
