@@ -3,7 +3,7 @@
 // Conseil : faites un « git pull » avant de modifier ce fichier, pour limiter les conflits.
 
 import "./style.css";
-import { obtenirJSON } from "./api/client.js";
+import {  obtenirJSON } from "./api/client.js";
 import {
   afficherPlats,
   afficherChargement,
@@ -32,8 +32,8 @@ import * as uiCarte from "./ui/carte.js";
 // ---------------------------------------------------------------------------
 // L'état de l'application
 // ---------------------------------------------------------------------------
-// let plats = [];              // la carte complète, telle que reçue du serveur
-// let stocks = new Map();      // id → quantité (US-08)
+let plats = [];              // la carte complète, telle que reçue du serveur
+ let stocks = new Map();      // id → quantité (US-08)
 // const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
 
 // ---------------------------------------------------------------------------
@@ -48,6 +48,9 @@ async function chargerCarte() {
     plats = await obtenirJSON("/api/plats");
     remplirCategories(listerCategories(plats));
     afficherPlats(plats);
+    uiCarte.afficherPlats(plats);
+
+chargerStocks();
   } catch {
     erreurSurvenue = true;
 
@@ -104,6 +107,7 @@ uiCarte.selectCategorie.addEventListener(
   "change",
   rafraichirCarte
 );  
+  
 
 
 uiCarte.selectTri.addEventListener(
@@ -122,6 +126,26 @@ uiCarte.selectTri.addEventListener(
 
 // ---------------------------------------------------------------------------
 // US-08 : charger les stocks de tous les plats en même temps
+
+async function chargerStocks() {
+  const resultats = await Promise.allSettled(
+    plats.map((plat) =>
+      obtenirJSON(`${API}/stock/${plat.id}`)
+    )
+  );
+
+  resultats.forEach((resultat, index) => {
+    if (resultat.status === "fulfilled") {
+      stocks.set(
+        plats[index].id,
+        resultat.value.quantite
+      );
+    }
+  });
+
+  rafraichirCarte();
+}
+
 // ---------------------------------------------------------------------------
 // async function chargerStocks() {
 //   const resultats = await Promise.allSettled(plats.map((p) => obtenirJSON(`${API}/stock/${p.id}`)));

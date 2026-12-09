@@ -9,48 +9,7 @@ export const selectTri = document.querySelector("#tri");
 
 // ---------------------------------------------------------------------------
 // US-04 : 
-export function afficherPlats(plats) {
-  liste.replaceChildren();
 
-  if (plats.length === 0) {
-    const message = document.createElement("p");
-    message.textContent = "Aucun plat trouvé";
-    liste.append(message);
-    return;
-  }
-
-  plats.forEach((plat) => {
-    const { id, nom, categorie, prix } = plat;
-
-    const element = document.createElement("li");
-    element.classList.add("plat");
-
-    const titre = document.createElement("h3");
-    titre.classList.add("plat__nom");
-    titre.textContent = nom;
-
-    const categorieElement = document.createElement("span");
-    categorieElement.classList.add("plat__categorie");
-    categorieElement.textContent = categorie;
-
-    const prixElement = document.createElement("span");
-    prixElement.classList.add("plat__prix");
-    prixElement.textContent = formaterPrix(prix);
-
-    const bouton = document.createElement("button");
-    bouton.textContent = "Ajouter";
-    bouton.dataset.id = id;
-
-    element.append(
-      titre,
-      categorieElement,
-      prixElement,
-      bouton,
-    );
-
-    liste.append(element);
-  });
-}
 
 //
 //   - Lisez chaque plat par destructuration : const { id, nom, categorie, prix } = plat;
@@ -62,7 +21,55 @@ export function afficherPlats(plats) {
 //     quantite inconnue  → texte « Stock inconnu »   (pensez à ??)
 //     sinon              → texte « 12 disponibles »
 //
-// export function afficherPlats(plats, stocks = new Map()) { … }
+
+export function afficherPlats(plats, stocks = new Map()) {
+  liste.innerHTML = "";
+
+  if (plats.length === 0) {
+    liste.textContent = "Aucun plat trouvé";
+    return;
+  }
+
+  plats.forEach((plat) => {
+    const { id, nom, categorie, prix } = plat;
+
+    const li = document.createElement("li");
+    li.className = "plat";
+
+    const titre = document.createElement("h3");
+    titre.className = "plat__nom";
+    titre.textContent = nom;
+
+    const cat = document.createElement("span");
+    cat.className = "plat__categorie";
+    cat.textContent = categorie;
+
+    const prixElement = document.createElement("span");
+    prixElement.className = "plat__prix";
+    prixElement.textContent = formaterPrix(prix);
+
+    const stock = document.createElement("span");
+    stock.className = "plat__stock";
+
+    const bouton = document.createElement("button");
+    bouton.dataset.id = id;
+    bouton.textContent = "Ajouter";
+
+    if (!stocks.has(id)) {
+      stock.textContent = "Stock inconnu";
+    } else if (stocks.get(id) === 0) {
+      stock.textContent = "Épuisé";
+      li.classList.add("plat--epuise");
+      bouton.disabled = true;
+    } else {
+      stock.textContent = `${stocks.get(id)} disponibles`;
+    }
+
+    li.append(titre, cat, prixElement, stock, bouton);
+    liste.appendChild(li);
+  });
+}
+
 
 // ---------------------------------------------------------------------------
 // US-05 : afficherChargement() / afficherErreur(message, reessayer) / effacerEtat()
