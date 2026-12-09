@@ -5,6 +5,7 @@ import {
   effacerEtat,
   afficherErreur,
   afficherPlats,
+  liste,
   remplirCategories,
   selectCategorie,
   selectTri,
@@ -15,10 +16,12 @@ import {
   listerCategories,
   trierPlats,
 } from "./metier/carte.js";
+import { creerPanier } from "./metier/panier.js";
 
 let plats = [];
 let idsRecherche = null;
 let controleurRecherche = null;
+const panier = creerPanier();
 
 function rafraichirCarte() {
   const platsCorrespondants =
@@ -91,10 +94,26 @@ async function rechercherPlats(texte) {
   }
 }
 
+function ajouterPlat(evenement) {
+  const bouton = evenement.target.closest("button[data-id]");
+  if (!bouton) {
+    return;
+  }
+
+  const plat = plats.find((element) => String(element.id) === bouton.dataset.id);
+  if (!plat) {
+    return;
+  }
+
+  panier.ajouter(plat);
+  console.log(panier.lignes());
+}
+
 selectCategorie.addEventListener("change", rafraichirCarte);
 selectTri.addEventListener("change", rafraichirCarte);
 champRecherche.addEventListener("input", (evenement) => {
   rechercherPlats(evenement.currentTarget.value.trim());
 });
+liste.addEventListener("click", ajouterPlat);
 
 chargerCarte();
