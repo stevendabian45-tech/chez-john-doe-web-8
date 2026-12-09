@@ -1,5 +1,5 @@
 import "./style.css";
-import { obtenirJSON } from "./api/client.js";
+import { envoyerJSON, obtenirJSON } from "./api/client.js";
 import {
   afficherChargement,
   effacerEtat,
@@ -147,6 +147,40 @@ function modifierPanier(evenement) {
   rafraichirPanier();
 }
 
+async function envoyerCommande(evenement) {
+  evenement.preventDefault();
+  uiPanier.boutonCommander.disabled = true;
+
+  try {
+    let commande;
+    try {
+      commande = await envoyerJSON("/api/commandes", {
+        client: uiPanier.formulaire.elements.client.value,
+        lignes: panier.lignes().map((ligne) => ({
+          platId: ligne.id,
+          quantite: ligne.quantite,
+        })),
+      });
+    } catch {
+      uiPanier.afficherMessage(
+        "Le restaurant ne répond pas, réessayez plus tard.",
+        "erreur",
+      );
+      return;
+    }
+
+    panier.vider();
+    sauvegarderPanier(panier.lignes());
+    rafraichirPanier();
+    uiPanier.afficherMessage(
+      `Commande n° ${commande.id} enregistrée`,
+      "succes",
+    );
+  } finally {
+    uiPanier.boutonCommander.disabled = false;
+  }
+}
+
 selectCategorie.addEventListener("change", rafraichirCarte);
 selectTri.addEventListener("change", rafraichirCarte);
 champRecherche.addEventListener("input", (evenement) => {
@@ -154,6 +188,7 @@ champRecherche.addEventListener("input", (evenement) => {
 });
 liste.addEventListener("click", ajouterPlat);
 uiPanier.listeLignes.addEventListener("click", modifierPanier);
+uiPanier.formulaire.addEventListener("submit", envoyerCommande);
 
 chargerCarte();
 rafraichirPanier();

@@ -19,3 +19,13 @@ export async function obtenirJSON(url, options) {
 
   return reponse.json();
 }
+
+export async function envoyerJSON(url, donnees) {
+  return obtenirJSON(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(donnees),
+  });
+}

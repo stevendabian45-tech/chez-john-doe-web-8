@@ -40,6 +40,28 @@ export function afficherPanier(lignes, total, nombreArticles) {
   compteur.textContent = nombreArticles;
 }
 
+export function afficherMessage(texte, type, details = []) {
+  zoneMessage.replaceChildren();
+  zoneMessage.classList.remove("message--succes", "message--erreur");
+  zoneMessage.classList.add(
+    type === "succes" ? "message--succes" : "message--erreur",
+  );
+
+  const message = document.createElement("p");
+  message.textContent = texte;
+  zoneMessage.append(message);
+
+  if (details.length > 0) {
+    const listeDetails = document.createElement("ul");
+    details.forEach((detail) => {
+      const element = document.createElement("li");
+      element.textContent = detail;
+      listeDetails.append(element);
+    });
+    zoneMessage.append(listeDetails);
+  }
+}
+
 function creerBouton(texte, action, ligne) {
   const bouton = document.createElement("button");
   bouton.type = "button";
