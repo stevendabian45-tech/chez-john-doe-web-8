@@ -16,13 +16,14 @@ import {
   listerCategories,
   trierPlats,
 } from "./metier/carte.js";
+import { chargerPanier, sauvegarderPanier } from "./metier/stockage.js";
 import { creerPanier } from "./metier/panier.js";
 import * as uiPanier from "./ui/panier.js";
 
 let plats = [];
 let idsRecherche = null;
 let controleurRecherche = null;
-const panier = creerPanier();
+const panier = creerPanier(chargerPanier());
 
 function rafraichirCarte() {
   const platsCorrespondants =
@@ -115,6 +116,7 @@ function ajouterPlat(evenement) {
   }
 
   panier.ajouter(plat);
+  sauvegarderPanier(panier.lignes());
   rafraichirPanier();
 }
 
@@ -141,6 +143,7 @@ function modifierPanier(evenement) {
     return;
   }
 
+  sauvegarderPanier(panier.lignes());
   rafraichirPanier();
 }
 
