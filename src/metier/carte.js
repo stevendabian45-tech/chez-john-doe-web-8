@@ -30,6 +30,7 @@ export function filtrerParCategorie(plats, categorie) {
   return plats.filter((plat) => plat.categorie === categorie);
 }
 
+// US-07 : trier une copie sans modifier le tableau de la carte.
 export function trierPlats(plats, critere) {
   const platsTries = [...plats];
 
@@ -44,12 +45,3 @@ export function trierPlats(plats, critere) {
       return platsTries;
   }
 }
-
-// ---------------------------------------------------------------------------
-// US-07 : trierPlats(plats, critere)
-
-//   critere vaut "prix-croissant", "prix-decroissant", "nom" ou "" (pas de tri).
-//   Renvoie un NOUVEAU tableau : copiez avant de trier ([...plats] ou toSorted).
-//   Pour les noms : a.nom.localeCompare(b.nom).
-//
-// export function trierPlats(plats, critere) { … }

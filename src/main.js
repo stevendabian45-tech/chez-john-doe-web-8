@@ -21,10 +21,13 @@ import { creerPanier } from "./metier/panier.js";
 import * as uiPanier from "./ui/panier.js";
 
 let plats = [];
+// US-10 : conserver les résultats de recherche et le contrôleur annulable.
 let idsRecherche = null;
 let controleurRecherche = null;
+// US-13 : reprendre les lignes conservées dans le navigateur.
 const panier = creerPanier(chargerPanier());
 
+// US-10 : afficher les plats complets correspondant aux identifiants trouvés.
 function rafraichirCarte() {
   const platsCorrespondants =
     idsRecherche === null
@@ -38,6 +41,7 @@ function rafraichirCarte() {
   afficherPlats(trierPlats(platsFiltres, selectTri.value));
 }
 
+// US-12 : mettre à jour les lignes, le total et le compteur.
 function rafraichirPanier() {
   uiPanier.afficherPanier(
     panier.lignes(),
@@ -62,6 +66,7 @@ async function chargerCarte() {
   }
 }
 
+// US-10 : chercher à partir de deux caractères et ignorer les réponses annulées.
 async function rechercherPlats(texte) {
   controleurRecherche?.abort();
 
@@ -104,6 +109,7 @@ async function rechercherPlats(texte) {
   }
 }
 
+// US-11 et US-13 : ajouter un plat au panier et sauvegarder le changement.
 function ajouterPlat(evenement) {
   const bouton = evenement.target.closest("button[data-id]");
   if (!bouton) {
@@ -120,6 +126,7 @@ function ajouterPlat(evenement) {
   rafraichirPanier();
 }
 
+// US-12 et US-13 : modifier les quantités et persister chaque changement.
 function modifierPanier(evenement) {
   const bouton = evenement.target.closest("button[data-action][data-id]");
   if (!bouton) {
@@ -147,6 +154,7 @@ function modifierPanier(evenement) {
   rafraichirPanier();
 }
 
+// US-14 : envoyer la commande et vider le panier après confirmation.
 async function envoyerCommande(evenement) {
   evenement.preventDefault();
   uiPanier.boutonCommander.disabled = true;

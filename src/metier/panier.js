@@ -1,3 +1,4 @@
+// US-11 : garder le contenu du panier privé dans une closure.
 export function creerPanier(lignesInitiales = []) {
   const contenu = new Map(
     lignesInitiales.map((ligne) => [ligne.id, { ...ligne }]),
@@ -22,6 +23,7 @@ export function creerPanier(lignesInitiales = []) {
     lignes() {
       return [...contenu.values()];
     },
+    // US-12 : mettre à jour ou retirer une ligne et recalculer le panier.
     changerQuantite(id, ecart) {
       const ligne = contenu.get(id);
       if (!ligne) {
@@ -51,6 +53,7 @@ export function creerPanier(lignesInitiales = []) {
         0,
       );
     },
+    // US-14 : vider le panier après l'enregistrement de la commande.
     vider() {
       contenu.clear();
     },

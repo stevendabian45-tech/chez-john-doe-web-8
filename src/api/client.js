@@ -20,6 +20,7 @@ export async function obtenirJSON(url, options) {
   return reponse.json();
 }
 
+// US-14 : envoyer le payload de commande au serveur au format JSON.
 export async function envoyerJSON(url, donnees) {
   return obtenirJSON(url, {
     method: "POST",

@@ -7,6 +7,7 @@ export const formulaire = document.querySelector("#form-commande");
 export const boutonCommander = document.querySelector("#bouton-commander");
 export const zoneMessage = document.querySelector("#message-commande");
 
+// US-12 : afficher les lignes du panier, les quantités et le total.
 export function afficherPanier(lignes, total, nombreArticles) {
   listeLignes.replaceChildren();
 
@@ -40,6 +41,7 @@ export function afficherPanier(lignes, total, nombreArticles) {
   compteur.textContent = nombreArticles;
 }
 
+// US-14 : afficher le résultat de l'envoi de commande.
 export function afficherMessage(texte, type, details = []) {
   zoneMessage.replaceChildren();
   zoneMessage.classList.remove("message--succes", "message--erreur");
