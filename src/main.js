@@ -20,10 +20,13 @@ import {
 
 // Décommentez les imports au fur et à mesure des user stories :
 // import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
-// import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
+import {
+ trierPlats
+} from "./metier/carte.js";
+
 // import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
-// import * as uiCarte from "./ui/carte.js";
+import * as uiCarte from "./ui/carte.js";
 // import * as uiPanier from "./ui/panier.js";
 
 // ---------------------------------------------------------------------------
@@ -79,7 +82,35 @@ async function chargerCarte() {
 // }
 
 // ---------------------------------------------------------------------------
-// US-06 et US-07 : réafficher selon le filtre et le tri choisis
+
+function rafraichirCarte() {
+  const categorie = uiCarte.selectCategorie.value;
+  const critere = uiCarte.selectTri.value;
+
+  const platsFiltres = filtrerParCategorie(
+    plats,
+    categorie
+  );
+
+  const platsTries = trierPlats(
+    platsFiltres,
+    critere
+  );
+
+  uiCarte.afficherPlats(platsTries, uiCarte.selectCategorie.value);
+}
+
+uiCarte.selectCategorie.addEventListener(
+  "change",
+  rafraichirCarte
+);  
+
+
+uiCarte.selectTri.addEventListener(
+  "change",
+  rafraichirCarte
+);
+
 // ---------------------------------------------------------------------------
 // function rafraichirCarte() {
 //   const categorie = uiCarte.selectCategorie.value;

@@ -32,6 +32,7 @@ export function filtrerParCategorie(plats, categorie) {
 
 // ---------------------------------------------------------------------------
 // US-07 : trierPlats(plats, critere)
+
 //   critere vaut "prix-croissant", "prix-decroissant", "nom" ou "" (pas de tri).
 //   Renvoie un NOUVEAU tableau : copiez avant de trier ([...plats] ou toSorted).
 //   Pour les noms : a.nom.localeCompare(b.nom).
