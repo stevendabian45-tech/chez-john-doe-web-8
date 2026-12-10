@@ -7,7 +7,6 @@ export const formulaire = document.querySelector("#form-commande");
 export const boutonCommander = document.querySelector("#bouton-commander");
 export const zoneMessage = document.querySelector("#message-commande");
 
-// US-12 : afficher les lignes du panier, les quantités et le total.
 export function afficherPanier(lignes, total, nombreArticles) {
   listeLignes.replaceChildren();
 
@@ -39,29 +38,6 @@ export function afficherPanier(lignes, total, nombreArticles) {
 
   zoneTotal.textContent = formaterPrix(total);
   compteur.textContent = nombreArticles;
-}
-
-// US-14 : afficher le résultat de l'envoi de commande.
-export function afficherMessage(texte, type, details = []) {
-  zoneMessage.replaceChildren();
-  zoneMessage.classList.remove("message--succes", "message--erreur");
-  zoneMessage.classList.add(
-    type === "succes" ? "message--succes" : "message--erreur",
-  );
-
-  const message = document.createElement("p");
-  message.textContent = texte;
-  zoneMessage.append(message);
-
-  if (details.length > 0) {
-    const listeDetails = document.createElement("ul");
-    details.forEach((detail) => {
-      const element = document.createElement("li");
-      element.textContent = detail;
-      listeDetails.append(element);
-    });
-    zoneMessage.append(listeDetails);
-  }
 }
 
 function creerBouton(texte, action, ligne) {
