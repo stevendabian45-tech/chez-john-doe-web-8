@@ -1,5 +1,6 @@
-import { formaterPrix } from "../metier/carte.js";
+// L'affichage du panier et de la commande.
 
+// Les éléments de la page (voir index.html). (Fournis.)
 export const listeLignes = document.querySelector("#lignes-panier");
 export const zoneTotal = document.querySelector("#total-panier");
 export const compteur = document.querySelector("#compteur-panier");
@@ -7,46 +8,25 @@ export const formulaire = document.querySelector("#form-commande");
 export const boutonCommander = document.querySelector("#bouton-commander");
 export const zoneMessage = document.querySelector("#message-commande");
 
-export function afficherPanier(lignes, total, nombreArticles) {
-  listeLignes.replaceChildren();
+// ---------------------------------------------------------------------------
+// US-12 : afficherPanier(lignes, total, nombreArticles)
+//   - Vide listeLignes, puis ajoute un <li> par ligne, sur ce modèle :
+//
+//       <li class="ligne">
+//         <span class="ligne__nom">Garba</span>
+//         <button class="bouton-secondaire" data-action="moins" data-id="P01">−</button>
+//         <span class="ligne__quantite">2</span>
+//         <button class="bouton-secondaire" data-action="plus" data-id="P01">+</button>
+//         <button class="bouton-secondaire" data-action="supprimer" data-id="P01">✕</button>
+//       </li>
+//
+//   - Écrit le total dans zoneTotal (formaterPrix) et nombreArticles dans compteur.
+//
+// export function afficherPanier(lignes, total, nombreArticles) { … }
 
-  lignes.forEach((ligne) => {
-    const element = document.createElement("li");
-    element.classList.add("ligne");
-
-    const nom = document.createElement("span");
-    nom.classList.add("ligne__nom");
-    nom.textContent = ligne.nom;
-
-    const quantite = document.createElement("span");
-    quantite.classList.add("ligne__quantite");
-    quantite.textContent = ligne.quantite;
-
-    const boutonMoins = creerBouton("−", "moins", ligne);
-    const boutonPlus = creerBouton("+", "plus", ligne);
-    const boutonSupprimer = creerBouton("✕", "supprimer", ligne);
-
-    element.append(
-      nom,
-      boutonMoins,
-      quantite,
-      boutonPlus,
-      boutonSupprimer,
-    );
-    listeLignes.append(element);
-  });
-
-  zoneTotal.textContent = formaterPrix(total);
-  compteur.textContent = nombreArticles;
-}
-
-function creerBouton(texte, action, ligne) {
-  const bouton = document.createElement("button");
-  bouton.type = "button";
-  bouton.classList.add("bouton-secondaire");
-  bouton.textContent = texte;
-  bouton.dataset.action = action;
-  bouton.dataset.id = ligne.id;
-  bouton.setAttribute("aria-label", `${action} ${ligne.nom}`);
-  return bouton;
-}
+// ---------------------------------------------------------------------------
+// US-14 et US-15 : afficherMessage(texte, type, details = [])
+//   - type vaut "succes" ou "erreur" : ajoutez la classe "message--succes" ou "message--erreur" ;
+//   - si details n'est pas vide, affichez-les dans une liste <ul> (US-15).
+//
+// export function afficherMessage(texte, type, details = []) { … }
